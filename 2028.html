@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2028 聖誕快樂 | Merry Christmas 2028</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Great Vibes / Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 基礎背景與字體 */
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #450a0a 0%, #1e1b4b 38%, #0f172a 75%, #020617 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #f8fafc;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', 'Noto Sans TC', serif;
+        }
+
+        /* 柔和聖誕光暈裝飾 */
+        .ambient-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.32;
+            pointer-events: none;
+            z-index: 0;
+            animation: drift 14s ease-in-out infinite alternate;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(25px, -20px) scale(1.12); }
+        }
+
+        /* 主標題金色發光與浮動動畫 */
+        .title-gold {
+            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 35%, #fecaca 68%, #fef08a 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(251, 191, 36, 0.45));
+            animation: shimmerText 6s linear infinite, floatTitle 4.5s ease-in-out infinite;
+        }
+
+        @keyframes shimmerText {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        @keyframes floatTitle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* 玻璃擬態卡片 */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.58);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(253, 224, 71, 0.25);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* 聖誕樹頂端星星閃爍 */
+        .star-top {
+            transform-origin: center;
+            animation: starPulse 2.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes starPulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 8px #fde047); }
+            100% { transform: scale(1.14); filter: drop-shadow(0 0 22px #f59e0b); }
+        }
+
+        /* 聖誕樹彩燈模式動畫 */
+        .tree-light {
+            transition: fill 0.4s ease, filter 0.4s ease, opacity 0.3s ease;
+        }
+        .mode-twinkle .tree-light:nth-child(odd) {
+            animation: twinkleLight 1.4s ease-in-out infinite alternate;
+        }
+        .mode-twinkle .tree-light:nth-child(even) {
+            animation: twinkleLight 1.4s ease-in-out 0.7s infinite alternate;
+        }
+        .mode-party .tree-light {
+            animation: partyLight 0.65s steps(2, end) infinite alternate;
+        }
+        .mode-party .tree-light:nth-child(3n) { animation-delay: 0.2s; }
+        .mode-party .tree-light:nth-child(3n+1) { animation-delay: 0.4s; }
+        .mode-steady .tree-light {
+            animation: none;
+            opacity: 1;
+        }
+
+        @keyframes twinkleLight {
+            0% { opacity: 0.35; filter: drop-shadow(0 0 2px currentColor); }
+            100% { opacity: 1; filter: drop-shadow(0 0 12px currentColor); }
+        }
+
+        @keyframes partyLight {
+            0% { opacity: 0.25; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1.18); }
+        }
+
+        /* 等化器音符條 */
+        .eq-bar {
+            width: 5px;
+            height: 6px;
+            border-radius: 9999px;
+            background: linear-gradient(to top, #dc2626, #f59e0b, #fef08a);
+            transition: height 0.15s ease;
+        }
+        .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.55s ease-in-out infinite alternate; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.40s ease-in-out 0.1s infinite alternate; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.65s ease-in-out 0.18s infinite alternate; }
+        .eq-playing .eq-bar:nth-child(4) { animation: eqBounce 0.48s ease-in-out 0.05s infinite alternate; }
+        .eq-playing .eq-bar:nth-child(5) { animation: eqBounce 0.60s ease-in-out 0.12s infinite alternate; }
+        .eq-playing .eq-bar:nth-child(6) { animation: eqBounce 0.44s ease-in-out 0.22s infinite alternate; }
+
+        @keyframes eqBounce {
+            0% { height: 6px; opacity: 0.6; }
+            100% { height: 28px; opacity: 1; }
+        }
+
+        /* 禮物盒懸停與搖晃動畫 */
+        .gift-box {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+        .gift-box:hover {
+            transform: translateY(-8px) scale(1.05);
+        }
+        .gift-box:active {
+            transform: translateY(0) scale(0.96);
+        }
+
+        /* 按鈕通用微動效 */
+        .btn-xmas {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+        }
+        .btn-xmas:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+        .btn-xmas:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* 彈出視窗動畫 */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.88) translateY(16px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-pop {
+            animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center px-4 py-8 sm:px-6 md:py-12">
+
+    <!-- 背景環境光暈 -->
+    <div class="ambient-glow w-80 h-80 bg-red-700 top-[-60px] left-[-60px]"></div>
+    <div class="ambient-glow w-96 h-96 bg-emerald-700 bottom-[-80px] right-[-60px]" style="animation-delay: -5s;"></div>
+    <div class="ambient-glow w-72 h-72 bg-amber-500 top-[30%] right-[10%]" style="animation-delay: -8s; opacity: 0.2;"></div>
+
+    <!-- 全螢幕飄雪與彩紙 Canvas -->
+    <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+    <!-- 主內容容器 -->
+    <main class="relative z-10 w-full max-w-3xl flex flex-col items-center gap-7">
+
+        <!-- 1. 頂部標題與自訂收件人區 -->
+        <header class="text-center flex flex-col items-center gap-3">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/20 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-medium tracking-widest uppercase">
+                <span>❄️</span> 冬日奇蹟・溫暖獻禮 <span>🎄</span>
+            </div>
+
+            <h1 class="title-gold font-display text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight px-2">
+                Merry Christmas 2028
+            </h1>
+            <p class="text-xl sm:text-2xl font-bold text-red-200 tracking-widest">
+                聖誕快樂 2028
+            </p>
+
+            <!-- 自訂收件人名字 -->
+            <div class="mt-2 flex flex-wrap items-center justify-center gap-2">
+                <span class="text-slate-300 text-base sm:text-lg">獻給</span>
+                <button id="editNameTrigger" title="點擊修改收件人名字"
+                    class="group inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-amber-300/45 text-amber-300 font-bold text-lg sm:text-xl transition cursor-pointer">
+                    <span id="recipientDisplay">親愛的朋友</span>
+                    <svg class="w-4 h-4 text-amber-200 opacity-75 group-hover:opacity-100 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- 2. 中央互動式發光聖誕樹區塊 -->
+        <section class="glass-card w-full rounded-3xl p-6 sm:p-8 flex flex-col items-center gap-5">
+            <div class="relative flex flex-col items-center justify-center">
+                <svg id="xmasTree" viewBox="0 0 300 320" class="w-60 sm:w-72 h-auto mode-twinkle drop-shadow-[0_14px_28px_rgba(0,0,0,0.5)] select-none">
+                    <defs>
+                        <linearGradient id="treeGrad1" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#10b981" />
+                            <stop offset="100%" stop-color="#065f46" />
+                        </linearGradient>
+                        <linearGradient id="treeGrad2" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#059669" />
+                            <stop offset="100%" stop-color="#064e3b" />
+                        </linearGradient>
+                        <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#78350f" />
+                            <stop offset="50%" stop-color="#92400e" />
+                            <stop offset="100%" stop-color="#451a03" />
+                        </linearGradient>
+                        <linearGradient id="starGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fef9c3" />
+                            <stop offset="100%" stop-color="#f59e0b" />
+                        </linearGradient>
+                    </defs>
+
+                    <!-- 地面雪堆 -->
+                    <ellipse cx="150" cy="295" rx="110" ry="15" fill="#e2e8f0" opacity="0.25" />
+
+                    <!-- 樹幹 -->
+                    <rect x="132" y="245" width="36" height="48" rx="4" fill="url(#trunkGrad)" />
+
+                    <!-- 聖誕樹層次 -->
+                    <!-- 底層 -->
+                    <polygon points="150,120 42,258 258,258" fill="url(#treeGrad2)" />
+                    <!-- 中層 -->
+                    <polygon points="150,76 64,198 236,198" fill="url(#treeGrad1)" />
+                    <!-- 頂層 -->
+                    <polygon points="150,36 90,136 210,136" fill="url(#treeGrad1)" />
+
+                    <!-- 金色燈串弧線 -->
+                    <path d="M108 118 Q150 142 192 118" fill="none" stroke="#fde047" stroke-width="2" opacity="0.55" stroke-dasharray="4 4" />
+                    <path d="M84 176 Q150 210 216 176" fill="none" stroke="#fde047" stroke-width="2" opacity="0.55" stroke-dasharray="4 4" />
+                    <path d="M62 232 Q150 272 238 232" fill="none" stroke="#fde047" stroke-width="2" opacity="0.55" stroke-dasharray="4 4" />
+
+                    <!-- 頂端發光大星星 -->
+                    <g class="star-top" transform="translate(150, 32)">
+                        <polygon points="0,-24 7,-7 25,-7 10,5 15,22 0,12 -15,22 -10,5 -25,-7 -7,-7" fill="url(#starGrad)" />
+                    </g>
+
+                    <!-- 可切換色彩的彩燈 -->
+                    <g id="treeLights">
+                        <circle class="tree-light" cx="132" cy="96" r="6" fill="#ef4444" style="color:#ef4444" />
+                        <circle class="tree-light" cx="168" cy="104" r="6" fill="#fde047" style="color:#fde047" />
+                        <circle class="tree-light" cx="114" cy="126" r="6.5" fill="#38bdf8" style="color:#38bdf8" />
+                        <circle class="tree-light" cx="150" cy="134" r="6.5" fill="#f472b6" style="color:#f472b6" />
+                        <circle class="tree-light" cx="186" cy="126" r="6.5" fill="#ef4444" style="color:#ef4444" />
+
+                        <circle class="tree-light" cx="102" cy="176" r="7" fill="#fde047" style="color:#fde047" />
+                        <circle class="tree-light" cx="136" cy="184" r="7" fill="#ef4444" style="color:#ef4444" />
+                        <circle class="tree-light" cx="170" cy="182" r="7" fill="#38bdf8" style="color:#38bdf8" />
+                        <circle class="tree-light" cx="204" cy="174" r="7" fill="#f472b6" style="color:#f472b6" />
+
+                        <circle class="tree-light" cx="78" cy="236" r="7.5" fill="#f472b6" style="color:#f472b6" />
+                        <circle class="tree-light" cx="114" cy="244" r="7.5" fill="#fde047" style="color:#fde047" />
+                        <circle class="tree-light" cx="150" cy="248" r="7.5" fill="#ef4444" style="color:#ef4444" />
+                        <circle class="tree-light" cx="188" cy="244" r="7.5" fill="#38bdf8" style="color:#38bdf8" />
+                        <circle class="tree-light" cx="222" cy="234" r="7.5" fill="#fde047" style="color:#fde047" />
+                    </g>
+                </svg>
+
+                <!-- 切換燈飾模式按鈕 -->
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+                    <button id="toggleLightBtn"
+                        class="btn-xmas flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-slate-950 font-bold shadow-[0_6px_20px_rgba(251,191,36,0.4)] cursor-pointer text-sm sm:text-base">
+                        <span>✨</span>
+                        <span id="lightModeText">燈飾模式：溫馨閃爍</span>
+                    </button>
+                    <button id="burstBtn"
+                        class="btn-xmas flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-amber-300/40 text-amber-200 font-semibold cursor-pointer text-sm sm:text-base">
+                        <span>🎉</span>
+                        <span>灑落金色彩紙</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="w-full h-px bg-gradient-to-r from-transparent via-amber-200/30 to-transparent"></div>
+
+            <!-- 3. 雙軌音樂播放器 -->
+            <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <!-- 軌道一：內建八音盒 We Wish You a Merry Christmas -->
+                <div class="rounded-2xl bg-slate-900/60 border border-amber-300/25 p-5 flex flex-col justify-between gap-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-xl shadow-md">
+                                🔔
+                            </div>
+                            <div>
+                                <p class="text-xs text-emerald-300 font-semibold tracking-wider uppercase">軌道一・內建八音盒</p>
+                                <h2 class="text-sm sm:text-base font-bold text-amber-100 leading-tight">We Wish You a Merry Christmas</h2>
+                            </div>
+                        </div>
+                        <div id="equalizer" class="flex items-end gap-1 h-7 shrink-0" aria-hidden="true">
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                        </div>
+                    </div>
+
+                    <!-- 控制列與音量 -->
+                    <div class="flex flex-col gap-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="playMusicBtn"
+                                class="btn-xmas flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 text-white font-bold text-sm cursor-pointer">
+                                <span id="playIcon">▶️</span>
+                                <span id="playText">播放旋律</span>
+                            </button>
+                            <button id="restartMusicBtn" title="重新播放"
+                                class="btn-xmas px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-sm cursor-pointer">
+                                🔁
+                            </button>
+                        </div>
+
+                        <label class="flex items-center gap-2.5 text-xs text-slate-300">
+                            <span>音量</span>
+                            <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.55"
+                                class="flex-1 accent-amber-400 cursor-pointer" />
+                            <span id="volumeText" class="w-8 text-right tabular-nums">55%</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 軌道二：瑪麗亞·凱莉 All I Want for Christmas Is You (YouTube 官方 MV) -->
+                <div class="rounded-2xl bg-gradient-to-br from-red-950/70 to-slate-900/70 border border-red-400/35 p-5 flex flex-col justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-pink-600 flex items-center justify-center text-xl shadow-md shrink-0">
+                            🎤
+                        </div>
+                        <div>
+                            <p class="text-xs text-red-300 font-semibold tracking-wider uppercase">軌道二・經典原曲</p>
+                            <h2 class="text-sm sm:text-base font-bold text-amber-100 leading-snug">Mariah Carey - All I Want for Christmas Is You</h2>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        ※ 貼心提醒：因版權限制，原曲改由 YouTube 官方 MV 內嵌播放器提供聆聽。
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                        <button id="toggleYoutubeBtn"
+                            class="btn-xmas flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 text-white font-bold text-sm shadow-md cursor-pointer">
+                            <span>▶</span>
+                            <span id="youtubeBtnText">播放瑪麗亞·凱莉原曲</span>
+                        </button>
+                        <a href="https://www.youtube.com/watch?v=yXQViqx6GMY" target="_blank" rel="noopener noreferrer"
+                            class="btn-xmas px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 text-sm font-medium flex items-center gap-1">
+                            <span>開啟</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 可展開的 YouTube 官方 MV iframe 容器 -->
+            <div id="youtubeContainer" class="hidden w-full rounded-2xl overflow-hidden border border-amber-300/35 bg-black shadow-2xl">
+                <div class="flex items-center justify-between px-4 py-2 bg-red-950/80 border-b border-white/10">
+                    <span class="text-xs sm:text-sm font-medium text-amber-200">
+                        🎶 Mariah Carey - All I Want for Christmas Is You (Official Video)
+                    </span>
+                    <button id="closeYoutubeBtn" class="text-xs text-slate-300 hover:text-white px-2 py-1 rounded bg-white/10 cursor-pointer">
+                        收合 ✕
+                    </button>
+                </div>
+                <div id="youtubeIframeWrapper" class="relative w-full" style="padding-top: 56.25%;"></div>
+            </div>
+        </section>
+
+        <!-- 4. 互動式聖誕禮物盒區 -->
+        <section class="w-full flex flex-col items-center gap-4">
+            <h2 class="text-lg sm:text-xl font-bold text-amber-200 flex items-center gap-2">
+                <span>🎁</span> 點擊禮物盒，開啟 2028 專屬聖誕祝福
+            </h2>
+
+            <div class="grid grid-cols-3 gap-4 sm:gap-8 w-full max-w-lg px-2">
+                <!-- 禮物盒 1 -->
+                <button data-gift="0" class="gift-box glass-card rounded-2xl p-4 sm:p-5 flex flex-col items-center gap-2 cursor-pointer border-red-400/40 hover:border-amber-300">
+                    <svg viewBox="0 0 80 80" class="w-16 h-16 sm:w-20 sm:h-20">
+                        <rect x="12" y="34" width="56" height="38" rx="4" fill="#dc2626" />
+                        <rect x="8" y="24" width="64" height="14" rx="3" fill="#ef4444" />
+                        <rect x="34" y="24" width="12" height="48" fill="#fde047" />
+                        <rect x="12" y="46" width="56" height="8" fill="#f59e0b" />
+                        <path d="M40 24 C28 8 18 16 28 24 Z" fill="#fde047" />
+                        <path d="M40 24 C52 8 62 16 52 24 Z" fill="#fde047" />
+                    </svg>
+                    <span class="text-xs sm:text-sm font-bold text-amber-200">紅色暖心禮</span>
+                </button>
+
+                <!-- 禮物盒 2 -->
+                <button data-gift="1" class="gift-box glass-card rounded-2xl p-4 sm:p-5 flex flex-col items-center gap-2 cursor-pointer border-emerald-400/40 hover:border-amber-300">
+                    <svg viewBox="0 0 80 80" class="w-16 h-16 sm:w-20 sm:h-20">
+                        <rect x="12" y="34" width="56" height="38" rx="4" fill="#059669" />
+                        <rect x="8" y="24" width="64" height="14" rx="3" fill="#10b981" />
+                        <rect x="34" y="24" width="12" height="48" fill="#f87171" />
+                        <rect x="12" y="46" width="56" height="8" fill="#ef4444" />
+                        <path d="M40 24 C28 8 18 16 28 24 Z" fill="#fca5a5" />
+                        <path d="M40 24 C52 8 62 16 52 24 Z" fill="#fca5a5" />
+                    </svg>
+                    <span class="text-xs sm:text-sm font-bold text-emerald-200">翡翠幸運禮</span>
+                </button>
+
+                <!-- 禮物盒 3 -->
+                <button data-gift="2" class="gift-box glass-card rounded-2xl p-4 sm:p-5 flex flex-col items-center gap-2 cursor-pointer border-amber-400/40 hover:border-amber-200">
+                    <svg viewBox="0 0 80 80" class="w-16 h-16 sm:w-20 sm:h-20">
+                        <rect x="12" y="34" width="56" height="38" rx="4" fill="#d97706" />
+                        <rect x="8" y="24" width="64" height="14" rx="3" fill="#f59e0b" />
+                        <rect x="34" y="24" width="12" height="48" fill="#fef08a" />
+                        <rect x="12" y="46" width="56" height="8" fill="#fffbeb" />
+                        <path d="M40 24 C28 8 18 16 28 24 Z" fill="#fef08a" />
+                        <path d="M40 24 C52 8 62 16 52 24 Z" fill="#fef08a" />
+                    </svg>
+                    <span class="text-xs sm:text-sm font-bold text-yellow-200">金色星光禮</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 頁尾 -->
+        <footer class="text-center text-xs sm:text-sm text-slate-400 pb-2">
+            願 2028 年的聖誕夜，溫暖、閃耀且充滿愛 ✨
+        </footer>
+    </main>
+
+    <!-- 自訂收件人名字 Modal -->
+    <div id="nameModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+        <div class="modal-pop glass-card w-full max-w-sm rounded-3xl p-6 flex flex-col gap-4 border border-amber-300/40">
+            <h3 class="text-xl font-bold text-amber-200 flex items-center gap-2">
+                <span>🎄</span> 自訂收件人名字
+            </h3>
+            <p class="text-sm text-slate-300">輸入祝福對象的名字，頁面標題與所有聖誕賀卡都會即時更新！</p>
+            <input id="nameInput" type="text" maxlength="20" placeholder="例如：小美、家人們、親愛的朋友"
+                class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 transition" />
+            <div class="flex justify-end gap-2 mt-1">
+                <button id="cancelNameBtn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-sm font-medium cursor-pointer">
+                    取消
+                </button>
+                <button id="saveNameBtn" class="px-5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-red-500 text-slate-950 text-sm font-bold cursor-pointer">
+                    儲存
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2028 聖誕祝福語卡片 Modal -->
+    <div id="giftModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+        <div class="modal-pop glass-card w-full max-w-md rounded-3xl p-7 text-center flex flex-col items-center gap-4 border border-amber-300/50">
+            <div id="giftModalIcon" class="text-5xl animate-bounce">🎁</div>
+            <h3 id="giftModalTitle" class="text-2xl font-black text-amber-300">2028 聖誕祝福</h3>
+            <p id="giftModalMessage" class="text-base sm:text-lg text-slate-100 leading-relaxed"></p>
+            <button id="closeGiftModalBtn" class="btn-xmas mt-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-red-500 text-slate-950 font-bold cursor-pointer">
+                收下祝福 ❤️
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. 自訂收件人名字
+        // ==========================================
+        let recipientName = '親愛的朋友';
+        const recipientDisplay = document.getElementById('recipientDisplay');
+        const editNameTrigger = document.getElementById('editNameTrigger');
+        const nameModal = document.getElementById('nameModal');
+        const nameInput = document.getElementById('nameInput');
+        const cancelNameBtn = document.getElementById('cancelNameBtn');
+        const saveNameBtn = document.getElementById('saveNameBtn');
+
+        function openNameModal() {
+            nameInput.value = recipientName;
+            nameModal.classList.remove('hidden');
+            nameModal.classList.add('flex');
+            setTimeout(() => nameInput.focus(), 50);
+        }
+
+        function closeNameModal() {
+            nameModal.classList.add('hidden');
+            nameModal.classList.remove('flex');
+        }
+
+        function saveName() {
+            const val = nameInput.value.trim();
+            recipientName = val || '親愛的朋友';
+            recipientDisplay.textContent = recipientName;
+            closeNameModal();
+        }
+
+        editNameTrigger.addEventListener('click', openNameModal);
+        cancelNameBtn.addEventListener('click', closeNameModal);
+        saveNameBtn.addEventListener('click', saveName);
+        nameInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') saveName();
+            if (e.key === 'Escape') closeNameModal();
+        });
+        nameModal.addEventListener('click', (e) => {
+            if (e.target === nameModal) closeNameModal();
+        });
+
+        // ==========================================
+        // 2. 聖誕樹彩燈模式切換
+        // ==========================================
+        const xmasTree = document.getElementById('xmasTree');
+        const toggleLightBtn = document.getElementById('toggleLightBtn');
+        const lightModeText = document.getElementById('lightModeText');
+        const treeLights = document.querySelectorAll('.tree-light');
+
+        const lightModes = [
+            { cls: 'mode-twinkle', label: '燈飾模式：溫馨閃爍', colors: ['#ef4444', '#fde047', '#38bdf8', '#f472b6'] },
+            { cls: 'mode-party', label: '燈飾模式：派對躍動', colors: ['#f59e0b', '#ec4899', '#a78bfa', '#34d399'] },
+            { cls: 'mode-steady', label: '燈飾模式：暖金常亮', colors: ['#fef08a', '#fbbf24', '#fcd34d', '#fde68a'] }
+        ];
+        let currentModeIdx = 0;
+
+        toggleLightBtn.addEventListener('click', () => {
+            xmasTree.classList.remove(lightModes[currentModeIdx].cls);
+            currentModeIdx = (currentModeIdx + 1) % lightModes.length;
+            const mode = lightModes[currentModeIdx];
+            xmasTree.classList.add(mode.cls);
+            lightModeText.textContent = mode.label;
+
+            treeLights.forEach((el, idx) => {
+                const c = mode.colors[idx % mode.colors.length];
+                el.setAttribute('fill', c);
+                el.style.color = c;
+            });
+        });
+
+        // ==========================================
+        // 3. 軌道一：Web Audio API 合成《We Wish You a Merry Christmas》
+        // ==========================================
+        let audioCtx = null;
+        let masterGain = null;
+        let isPlaying = false;
+        let noteIdx = 0;
+        let noteTimer = null;
+        let activeOscs = [];
+
+        const playMusicBtn = document.getElementById('playMusicBtn');
+        const playIcon = document.getElementById('playIcon');
+        const playText = document.getElementById('playText');
+        const restartMusicBtn = document.getElementById('restartMusicBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumeText = document.getElementById('volumeText');
+        const equalizer = document.getElementById('equalizer');
+
+        const N = {
+            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00,
+            A4: 440.00, Bb4: 466.16, B4: 493.88, C5: 523.25, D5: 587.33,
+            E5: 659.25, F5: 698.46, G5: 783.99
+        };
+
+        // We Wish You a Merry Christmas (F大調八音盒簡譜)
+        const MELODY = [
+            [N.C4, 0.36],
+            [N.F4, 0.36], [N.F4, 0.18], [N.G4, 0.18], [N.F4, 0.18], [N.E4, 0.18],
+            [N.D4, 0.36], [N.D4, 0.36], [N.D4, 0.36],
+            [N.G4, 0.36], [N.G4, 0.18], [N.A4, 0.18], [N.G4, 0.18], [N.F4, 0.18],
+            [N.E4, 0.36], [N.C4, 0.36], [N.C4, 0.36],
+            [N.A4, 0.36], [N.A4, 0.18], [N.Bb4, 0.18], [N.A4, 0.18], [N.G4, 0.18],
+            [N.F4, 0.36], [N.D4, 0.36], [N.C4, 0.18], [N.C4, 0.18],
+            [N.D4, 0.36], [N.G4, 0.36], [N.E4, 0.36],
+            [N.F4, 0.85]
+        ];
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioCtx();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = parseFloat(volumeSlider.value);
+                masterGain.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playBellTone(freq, dur) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const overtone = audioCtx.createOscillator();
+            const env = audioCtx.createGain();
+            const overtoneGain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            overtone.type = 'triangle';
+            overtone.frequency.setValueAtTime(freq * 2, now);
+            overtoneGain.gain.setValueAtTime(0.14, now);
+
+            env.gain.setValueAtTime(0.001, now);
+            env.gain.exponentialRampToValueAtTime(0.32, now + 0.02);
+            env.gain.exponentialRampToValueAtTime(0.001, now + dur * 1.4);
+
+            osc.connect(env);
+            overtone.connect(overtoneGain);
+            overtoneGain.connect(env);
+            env.connect(masterGain);
+
+            osc.start(now);
+            overtone.start(now);
+            osc.stop(now + dur * 1.45);
+            overtone.stop(now + dur * 1.45);
+
+            activeOscs.push(osc, overtone);
+            osc.onended = () => {
+                activeOscs = activeOscs.filter(o => o !== osc && o !== overtone);
+            };
+        }
+
+        function playStep() {
+            if (!isPlaying) return;
+            if (noteIdx >= MELODY.length) {
+                noteIdx = 0; // 自動循環播放
+                noteTimer = setTimeout(playStep, 500);
+                return;
+            }
+            const [freq, dur] = MELODY[noteIdx];
+            playBellTone(freq, dur);
+            noteIdx++;
+            noteTimer = setTimeout(playStep, dur * 1000);
+        }
+
+        function startMusic() {
+            initAudio();
+            isPlaying = true;
+            playIcon.textContent = '⏸️';
+            playText.textContent = '暫停旋律';
+            equalizer.classList.add('eq-playing');
+            playStep();
+        }
+
+        function pauseMusic() {
+            isPlaying = false;
+            clearTimeout(noteTimer);
+            activeOscs.forEach(o => { try { o.stop(); } catch (e) {} });
+            activeOscs = [];
+            playIcon.textContent = '▶️';
+            playText.textContent = '播放旋律';
+            equalizer.classList.remove('eq-playing');
+        }
+
+        playMusicBtn.addEventListener('click', () => {
+            if (isPlaying) pauseMusic();
+            else startMusic();
+        });
+
+        restartMusicBtn.addEventListener('click', () => {
+            pauseMusic();
+            noteIdx = 0;
+            startMusic();
+        });
+
+        volumeSlider.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value);
+            volumeText.textContent = `${Math.round(val * 100)}%`;
+            if (masterGain) masterGain.gain.value = val;
+        });
+
+        // ==========================================
+        // 4. 軌道二：瑪麗亞·凱莉 YouTube 官方 MV 內嵌播放器
+        // ==========================================
+        const toggleYoutubeBtn = document.getElementById('toggleYoutubeBtn');
+        const youtubeBtnText = document.getElementById('youtubeBtnText');
+        const youtubeContainer = document.getElementById('youtubeContainer');
+        const youtubeIframeWrapper = document.getElementById('youtubeIframeWrapper');
+        const closeYoutubeBtn = document.getElementById('closeYoutubeBtn');
+
+        function openYoutubePlayer() {
+            // 開啟原曲前自動暫停內建八音盒，避免重疊
+            if (isPlaying) pauseMusic();
+            youtubeContainer.classList.remove('hidden');
+            youtubeBtnText.textContent = '收合原曲播放器';
+            if (!youtubeIframeWrapper.innerHTML.trim()) {
+                youtubeIframeWrapper.innerHTML = `<iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/yXQViqx6GMY?autoplay=1&rel=0" title="Mariah Carey - All I Want for Christmas Is You" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            }
+            youtubeContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function closeYoutubePlayer() {
+            youtubeContainer.classList.add('hidden');
+            youtubeBtnText.textContent = '播放瑪麗亞·凱莉原曲';
+            youtubeIframeWrapper.innerHTML = ''; // 移除 iframe 以停止播放聲音
+        }
+
+        toggleYoutubeBtn.addEventListener('click', () => {
+            if (youtubeContainer.classList.contains('hidden')) {
+                openYoutubePlayer();
+            } else {
+                closeYoutubePlayer();
+            }
+        });
+        closeYoutubeBtn.addEventListener('click', closeYoutubePlayer);
+
+        // ==========================================
+        // 5. 互動式聖誕禮物盒與祝福卡片
+        // ==========================================
+        const giftWishes = [
+            {
+                icon: '❤️🎄',
+                title: '紅色暖心祝福',
+                msg: (name) => `${name}，2028 聖誕快樂！願你的冬日被愛與溫暖包圍，每一個寒冷的夜晚都有溫柔的燈光與微笑陪伴你。`
+            },
+            {
+                icon: '🍀✨',
+                title: '翡翠幸運祝福',
+                msg: (name) => `${name}，願 2028 聖誕的鐘聲為你帶來滿滿好運與健康！所有努力都開花結果，新的一年平安順遂、心想事成。`
+            },
+            {
+                icon: '🌟🥂',
+                title: '金色星光祝福',
+                msg: (name) => `${name}，All I want for Christmas is your happiness！願你在 2028 年繼續閃閃發光，擁抱每一場精彩的驚喜與冒險。`
+            }
+        ];
+
+        const giftModal = document.getElementById('giftModal');
+        const giftModalIcon = document.getElementById('giftModalIcon');
+        const giftModalTitle = document.getElementById('giftModalTitle');
+        const giftModalMessage = document.getElementById('giftModalMessage');
+        const closeGiftModalBtn = document.getElementById('closeGiftModalBtn');
+
+        document.querySelectorAll('[data-gift]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const idx = parseInt(btn.getAttribute('data-gift'), 10);
+                const wish = giftWishes[idx];
+                giftModalIcon.textContent = wish.icon;
+                giftModalTitle.textContent = wish.title;
+                giftModalMessage.textContent = wish.msg(recipientName);
+                giftModal.classList.remove('hidden');
+                giftModal.classList.add('flex');
+                launchConfetti(90);
+            });
+        });
+
+        closeGiftModalBtn.addEventListener('click', () => {
+            giftModal.classList.add('hidden');
+            giftModal.classList.remove('flex');
+        });
+        giftModal.addEventListener('click', (e) => {
+            if (e.target === giftModal) {
+                giftModal.classList.add('hidden');
+                giftModal.classList.remove('flex');
+            }
+        });
+
+        // ==========================================
+        // 6. Canvas 飄雪、閃爍星光與彩紙噴發特效
+        // ==========================================
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        const burstBtn = document.getElementById('burstBtn');
+
+        let snowflakes = [];
+        let confettis = [];
+        const CONFETTI_COLORS = ['#fde047', '#f59e0b', '#dc2626', '#ef4444', '#ffffff', '#10b981'];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initSnow();
+        }
+
+        function initSnow() {
+            snowflakes = [];
+            const count = Math.min(90, Math.floor((canvas.width * canvas.height) / 14000));
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: 1.2 + Math.random() * 3.2,
+                    vy: 0.6 + Math.random() * 1.4,
+                    vx: (Math.random() - 0.5) * 0.6,
+                    alpha: 0.35 + Math.random() * 0.6,
+                    isGold: Math.random() < 0.18
+                });
+            }
+        }
+
+        function launchConfetti(count = 80) {
+            const originX = canvas.width / 2;
+            const originY = canvas.height * 0.45;
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 3 + Math.random() * 7;
+                confettis.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 3.5,
+                    w: 6 + Math.random() * 6,
+                    h: 8 + Math.random() * 7,
+                    rot: Math.random() * 360,
+                    vrot: (Math.random() - 0.5) * 12,
+                    color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+                    alpha: 1
+                });
+            }
+        }
+
+        burstBtn.addEventListener('click', () => launchConfetti(85));
+        window.addEventListener('resize', resizeCanvas);
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // 飄雪與金色星光
+            for (const s of snowflakes) {
+                s.x += s.vx;
+                s.y += s.vy;
+                if (s.y > canvas.height + 10) {
+                    s.y = -10;
+                    s.x = Math.random() * canvas.width;
+                }
+                if (s.x > canvas.width + 10) s.x = -10;
+                if (s.x < -10) s.x = canvas.width + 10;
+
+                ctx.save();
+                ctx.globalAlpha = s.alpha;
+                ctx.fillStyle = s.isGold ? '#fde047' : '#f8fafc';
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // 紅金星屑彩紙
+            for (let i = confettis.length - 1; i >= 0; i--) {
+                const c = confettis[i];
+                c.x += c.vx;
+                c.y += c.vy;
+                c.vy += 0.14; // 重力
+                c.rot += c.vrot;
+                c.alpha -= 0.008;
+
+                if (c.alpha <= 0 || c.y > canvas.height + 30) {
+                    confettis.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = c.alpha;
+                ctx.translate(c.x, c.y);
+                ctx.rotate((c.rot * Math.PI) / 180);
+                ctx.fillStyle = c.color;
+                ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.onload = function () {
+            resizeCanvas();
+            animate();
+        };
+    </script>
+</body>
+</html>
